@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>My ETS2 Mods</title>
+<title>My ETS2 & ATS Mods</title>
 <style>
   body {
     font-family: Arial, sans-serif;
@@ -28,10 +28,7 @@
   }
   body.light .card { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 
-  h2 {
-    text-align: center;
-    margin-bottom: 15px;
-  }
+  h2 { text-align: center; margin-bottom: 15px; }
 
   .controls {
     display: flex;
@@ -44,9 +41,29 @@
     padding: 8px 12px;
     border-radius: 6px;
     border: 1px solid #555;
+    cursor: pointer;
   }
   body.light input, body.light button { border: 1px solid #ccc; }
   body.dark input { background: #1c1c1c; color: #eee; }
+
+  .tabs { display: flex; justify-content: center; margin-bottom: 15px; gap: 10px; }
+  .tab {
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #555;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tab.active {
+    background: #007bff;
+    color: #fff;
+    border-color: #007bff;
+  }
+  body.light .tab { border-color: #ccc; }
+  body.light .tab.active { background: #0a84ff; color: #fff; border-color: #0a84ff; }
+  .tab img { width: 16px; height: 16px; }
 
   table {
     width: 100%;
@@ -55,22 +72,69 @@
   th, td {
     padding: 10px;
   }
-  th { cursor: pointer; text-align: left; } 
-  td:first-child { text-align: left; }
-  td:last-child { text-align: right; }
+  th {
+    cursor: pointer;
+    text-align: left;
+    user-select: none;
+    border-bottom: 1px solid #555;
+  }
+  body.light th { border-bottom: 1px solid #ccc; }
+
+  td:first-child {
+    text-align: left;
+    border-right: 1px solid #555;
+    padding-right: 10px;
+  }
+  body.light td:first-child { border-right: 1px solid #ccc; }
+
+  td:last-child, th:last-child {
+    width: 10%;
+    text-align: left;
+    padding-left: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   tr:nth-child(even) { background: #1c1c1c; }
   body.light tr:nth-child(even) { background: #f0f0f0; }
   tr:hover { background: #007bff33; }
 
-  a { color: inherit; text-decoration: none; font-weight: bold; }
-  a:hover { color: #00f; }
+  a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    display: inline-block;
+  }
+  a::before {
+    content: "";
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,123,255,0.15);
+    transition: left 0.3s ease;
+    z-index: -1;
+    border-radius: 6px;
+  }
+  a:hover::before { left: 0; }
+  a:hover { color: #0a84ff; transform: scale(1.05); box-shadow: 0 0 8px rgba(0,123,255,0.5); }
+  a:active { transform: scale(0.95); background: rgba(0,123,255,0.25); color: #0056b3; }
+  body.dark a:hover { color: #4da6ff; box-shadow: 0 0 8px rgba(77,166,255,0.6); }
+  body.dark a:active { background: rgba(77,166,255,0.3); color: #b3d9ff; }
 
-  @media(max-width: 500px){
+  @media(max-width:500px){
     table, thead, tbody, th, td, tr { display: block; }
-    tr { margin-bottom: 10px; border-bottom: 1px solid #555; }
-    td { text-align: left; padding: 8px 0; }
-    td:last-child { text-align: left; }
+    tr { margin-bottom: 10px; border-bottom: none; }
+    td { text-align: left; padding: 8px 0; border: none; }
+    td:first-child { border-right: none; }
+    td:last-child { width:auto; padding-left:0; }
   }
 
   .footer {
@@ -80,62 +144,94 @@
     border-top: 1px solid #555;
     font-size: 0.9em;
   }
+  body.light .footer { border-top:1px solid #ccc; }
+
+  .asc::after { content:" ▲"; font-size:0.8em; }
+  .desc::after { content:" ▼"; font-size:0.8em; }
 </style>
 </head>
 <body class="dark">
 
 <div class="card">
-  <h2>My ETS2 Mods</h2>
+  <h2>My ETS2 & ATS Mods</h2>
 
   <div class="controls">
     <input type="text" id="searchBox" placeholder="Search mods...">
     <button onclick="document.body.classList.toggle('light');document.body.classList.toggle('dark');">Toggle Theme</button>
   </div>
 
-  <table id="modsTable">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('steam', this)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam"> Steam Workshop
+    </div>
+    <div class="tab" onclick="showTab('local', this)">
+      📁 Local Mods
+    </div>
+  </div>
+
+  <table id="steamTable">
     <thead>
       <tr>
-        <th onclick="sortTable('name')">File Name</th>
-        <th onclick="sortTable('size')">Size</th>
+        <th onclick="sortTable('name', this, 'steam')">File Name</th>
+        <th onclick="sortTable('size', this, 'steam')">Size</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td><a href="https://sharemods.com/44vygxbrs06t/ATSHeavyCargo_IN_ETS2.rar.html" target="_blank">ATSHeavyCargo_IN_ETS2.rar</a></td><td data-size="32.7">32.7 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/o17ke2lt93uo/ATS_HCP_ETS2_v1.3.rar.html" target="_blank">ATS_HCP_ETS2_v1.3.rar</a></td><td data-size="19.7">19.7 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/52ieramcfrj7/CementMixerAc.rar.html" target="_blank">CementMixerAc.rar</a></td><td data-size="0.019">19 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/wrbv1n8kx8h9/DAF_CF_Geranco_v1.1.rar.html" target="_blank">DAF_CF_Geranco_v1.1.rar</a></td><td data-size="34.4">34.4 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/i6hisjjb0ymu/HeavyCargoATSinETS2v1.2.rar.html" target="_blank">HeavyCargoATSinETS2v1.2.rar</a></td><td data-size="19.3">19.3 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/3jax3lfcksbw/IranianChadorTrailer.rar.html" target="_blank">IranianChadorTrailer.rar</a></td><td data-size="13.2">13.2 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/3tel0kgg4bhc/Krone_OwnTrailer_LP_Lighting.rar.html" target="_blank">Krone_OwnTrailer_LP_Lighting.rar</a></td><td data-size="0.424">424 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/km7wn28ocup9/Krone_Side_Markers_with_Blinker.rar.html" target="_blank">Krone_Side_Markers_with_Blinker.rar</a></td><td data-size="0.157">157 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/bhw20ezy251d/Maz_Semi-Trailer_Ownable_v1.1.zip.html" target="_blank">Maz_Semi-Trailer_Ownable_v1.1.zip</a></td><td data-size="9.3">9.3 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/9fx8u2aixswb/MA_Scania_NG_Middle_Exhaust.rar.html" target="_blank">MA_Scania_NG_Middle_Exhaust.rar</a></td><td data-size="2.5">2.5 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/ka8kv7y26nz5/MA_Small_Blinker_Light.scs.html" target="_blank">MA_Small_Blinker_Light.scs</a></td><td data-size="0.936">936 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/baa0k38pcorl/OwnTrailer_LP_Lighting.rar.html" target="_blank">OwnTrailer_LP_Lighting.rar</a></td><td data-size="0.41">410 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/e8ahkul8a1jg/Scania_1-Series.rar.html" target="_blank">Scania_1-Series.rar</a></td><td data-size="107.8">107.8 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/wefi4lx3xn1g/_1.34__Maz_Semi-Trailer_Ownable.zip.html" target="_blank">_1.34__Maz_Semi-Trailer_Ownable.zip</a></td><td data-size="9.4">9.4 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/gxcrpyk0af0z/_HeavyCargo_ATSinETS2v1.1.rar.html" target="_blank">_HeavyCargo_ATSinETS2v1.1.rar</a></td><td data-size="28.1">28.1 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/207pw5qd6ilt/_InAllCo_ATSHeavy_In_ETS2.rar.html" target="_blank">_InAllCo_ATSHeavy_In_ETS2.rar</a></td><td data-size="0.054">54 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/8w3iodt0no0j/_MA_ETS2_HCP_ATS.rar.html" target="_blank">_MA_ETS2_HCP_ATS.rar</a></td><td data-size="17.9">17.9 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/r0wowzu80q5d/_MA_ExhaustWithParticle_1.1.scs.html" target="_blank">_MA_ExhaustWithParticle_1.1.scs</a></td><td data-size="0.358">358 KB</td></tr>
+      <tr><td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2091516269" target="_blank">MB AeroDynamic Trailer by AM</a></td><td>44.741 MB</td></tr>
+      <tr><td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2268316050" target="_blank">Freight Market Addon - MB AeroDynamic Trailer</a></td><td>18.917 MB</td></tr>
     </tbody>
   </table>
 
-  <!-- Footer -->
+  <table id="localTable" style="display:none">
+    <thead>
+      <tr>
+        <th onclick="sortTable('name', this, 'local')">File Name</th>
+        <th onclick="sortTable('size', this, 'local')">Size</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="https://sharemods.com/44vygxbrs06t/ATSHeavyCargo_IN_ETS2.rar.html" target="_blank">ATSHeavyCargo_IN_ETS2.rar</a></td><td>32.7 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/o17ke2lt93uo/ATS_HCP_ETS2_v1.3.rar.html" target="_blank">ATS_HCP_ETS2_v1.3.rar</a></td><td>19.7 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/52ieramcfrj7/CementMixerAc.rar.html" target="_blank">CementMixerAc.rar</a></td><td>19 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/wrbv1n8kx8h9/DAF_CF_Geranco_v1.1.rar.html" target="_blank">DAF_CF_Geranco_v1.1.rar</a></td><td>34.4 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/i6hisjjb0ymu/HeavyCargoATSinETS2v1.2.rar.html" target="_blank">HeavyCargoATSinETS2v1.2.rar</a></td><td>19.3 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/3jax3lfcksbw/IranianChadorTrailer.rar.html" target="_blank">IranianChadorTrailer.rar</a></td><td>13.2 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/3tel0kgg4bhc/Krone_OwnTrailer_LP_Lighting.rar.html" target="_blank">Krone_OwnTrailer_LP_Lighting.rar</a></td><td>424 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/km7wn28ocup9/Krone_Side_Markers_with_Blinker.rar.html" target="_blank">Krone_Side_Markers_with_Blinker.rar</a></td><td>157 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/bhw20ezy251d/Maz_Semi-Trailer_Ownable_v1.1.zip.html" target="_blank">Maz_Semi-Trailer_Ownable_v1.1.zip</a></td><td>9.3 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/9fx8u2aixswb/MA_Scania_NG_Middle_Exhaust.rar.html" target="_blank">MA_Scania_NG_Middle_Exhaust.rar</a></td><td>2.5 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/ka8kv7y26nz5/MA_Small_Blinker_Light.scs.html" target="_blank">MA_Small_Blinker_Light.scs</a></td><td>936 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/baa0k38pcorl/OwnTrailer_LP_Lighting.rar.html" target="_blank">OwnTrailer_LP_Lighting.rar</a></td><td>410 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/e8ahkul8a1jg/Scania_1-Series.rar.html" target="_blank">Scania_1-Series.rar</a></td><td>107.8 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/wefi4lx3xn1g/_1.34__Maz_Semi-Trailer_Ownable.zip.html" target="_blank">_1.34__Maz_Semi-Trailer_Ownable.zip</a></td><td>9.4 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/gxcrpyk0af0z/_HeavyCargo_ATSinETS2v1.1.rar.html" target="_blank">_HeavyCargo_ATSinETS2v1.1.rar</a></td><td>28.1 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/207pw5qd6ilt/_InAllCo_ATSHeavy_In_ETS2.rar.html" target="_blank">_InAllCo_ATSHeavy_In_ETS2.rar</a></td><td>54 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/8w3iodt0no0j/_MA_ETS2_HCP_ATS.rar.html" target="_blank">_MA_ETS2_HCP_ATS.rar</a></td><td>17.9 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/r0wowzu80q5d/_MA_ExhaustWithParticle_1.1.scs.html" target="_blank">_MA_ExhaustWithParticle_1.1.scs</a></td><td>358 KB</td></tr>
+    </tbody>
+  </table>
+
   <div class="footer">
     Created by Metiu &copy; AI
   </div>
 </div>
 
 <script>
-const searchBox = document.getElementById("searchBox");
-const table = document.getElementById("modsTable").getElementsByTagName("tbody")[0];
-let sortOrder = { name:'asc', size:'asc' };
+function showTab(tab, el){
+  document.getElementById('steamTable').style.display = (tab==='steam')?'table':'none';
+  document.getElementById('localTable').style.display = (tab==='local')?'table':'none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
 
+const searchBox = document.getElementById("searchBox");
 searchBox.addEventListener("keyup", () => {
   const term = searchBox.value.toLowerCase();
-  Array.from(table.rows).forEach(r=>{
-    r.style.display = r.cells[0].innerText.toLowerCase().includes(term)?'':'none';
+  ['steamTable','localTable'].forEach(tid=>{
+    const table = document.getElementById(tid).getElementsByTagName("tbody")[0];
+    Array.from(table.rows).forEach(r=>{
+      r.style.display = r.cells[0].innerText.toLowerCase().includes(term)?'':'none';
+    });
   });
 });
 
@@ -146,15 +242,22 @@ function parseSize(sizeStr){
   return parseFloat(m[1])*u[m[2].toUpperCase()];
 }
 
-function sortTable(type){
+let sortOrder = {steam:{name:'asc',size:'asc'}, local:{name:'asc',size:'asc'}};
+
+function sortTable(type, th, tableId){
+  const table = document.getElementById(tableId).getElementsByTagName("tbody")[0];
   const rows = Array.from(table.rows);
-  const order = sortOrder[type]==='asc'?1:-1;
+  const order = sortOrder[tableId][type]==='asc'?1:-1;
   rows.sort((a,b)=>{
     if(type==='name') return a.cells[0].innerText.localeCompare(b.cells[0].innerText)*order;
     if(type==='size') return (parseSize(a.cells[1].innerText)-parseSize(b.cells[1].innerText))*order;
   });
   rows.forEach(r=>table.appendChild(r));
-  sortOrder[type]=sortOrder[type]==='asc'?'desc':'asc';
+
+  document.querySelectorAll("#"+tableId+" th").forEach(x=>x.classList.remove("asc","desc"));
+  th.classList.add(sortOrder[tableId][type]==='asc'?'asc':'desc');
+
+  sortOrder[tableId][type] = sortOrder[tableId][type]==='asc'?'desc':'asc';
 }
 </script>
 
