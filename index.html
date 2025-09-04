@@ -4,150 +4,281 @@
 <meta charset="UTF-8">
 <title>My ETS2 & ATS Mods</title>
 <style>
-  body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    background: #121212;
-    color: #eee;
-  }
-  body.light {
-    background: #f5f5f5;
-    color: #111;
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background: #f5f5f5;
+  color: #111;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+
+.card {
+  max-width: 700px;
+  width: 100%;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+body.dark .card {
+  background: #1e1e1e;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+input, button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+body.dark input, body.dark button {
+  border: 1px solid #555;
+  background: #1c1c1c;
+  color: #eee;
+}
+
+body input, body button {
+  border: 1px solid #ccc;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.tab {
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+  transition: all 0.2s;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+.tab.active {
+  background: #0a84ff;
+  color: #fff;
+  border-color: #0a84ff;
+}
+
+.tab img {
+  width: 16px;
+  height: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 5px;
+}
+
+th, td {
+  padding: 10px;
+}
+
+th {
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+  border-bottom: 1px solid #ccc;
+  transition: border 0.2s;
+}
+
+body.dark th {
+  border-bottom: 1px solid #555;
+}
+
+th:first-child, td:first-child {
+  width: 80%;
+  text-align: left;
+  border-right: 1px solid #ccc;
+  padding-right: 10px;
+}
+
+th:last-child, td:last-child {
+  width: 20%;
+  text-align: left;
+  padding-left: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.dark th:first-child, body.dark td:first-child {
+  border-right: 1px solid #555;
+}
+
+tr:nth-child(even) {
+  background: #f0f0f0;
+  transition: background 0.2s;
+}
+
+body.dark tr:nth-child(even) {
+  background: #1c1c1c;
+}
+
+tr:hover {
+  background: rgba(0,123,255,0.2);
+  transition: background 0.2s;
+}
+
+body.dark tr:hover {
+  background: rgba(77,166,255,0.25);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+a::before {
+  content: "";
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,123,255,0.15);
+  transition: left 0.3s ease;
+  z-index: -1;
+  border-radius: 6px;
+}
+
+a:hover::before {
+  left: 0;
+}
+
+a:hover {
+  color: #0a84ff;
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(0,123,255,0.5);
+}
+
+a:active {
+  transform: scale(0.95);
+  background: rgba(0,123,255,0.25);
+  color: #0056b3;
+}
+
+body.dark a:hover {
+  color: #4da6ff;
+  box-shadow: 0 0 8px rgba(77,166,255,0.6);
+}
+
+body.dark a:active {
+  background: rgba(77,166,255,0.3);
+  color: #b3d9ff;
+}
+
+@media (max-width: 500px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
   }
 
-  .card {
-    max-width: 700px;
-    width: 100%;
-    background: #1e1e1e;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  tr {
+    margin-bottom: 10px;
+    border-bottom: none;
   }
-  body.light .card { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 
-  h2 { text-align: center; margin-bottom: 15px; }
-
-  .controls {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 15px;
-  }
-  input, button {
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #555;
-    cursor: pointer;
-  }
-  body.light input, body.light button { border: 1px solid #ccc; }
-  body.dark input { background: #1c1c1c; color: #eee; }
-
-  .tabs { display: flex; justify-content: center; margin-bottom: 15px; gap: 10px; }
-  .tab {
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    border: 1px solid #555;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .tab.active {
-    background: #007bff;
-    color: #fff;
-    border-color: #007bff;
-  }
-  body.light .tab { border-color: #ccc; }
-  body.light .tab.active { background: #0a84ff; color: #fff; border-color: #0a84ff; }
-  .tab img { width: 16px; height: 16px; }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  th, td {
-    padding: 10px;
-  }
-  th {
-    cursor: pointer;
+  td {
     text-align: left;
-    user-select: none;
-    border-bottom: 1px solid #555;
+    padding: 8px 0;
+    border: none;
   }
-  body.light th { border-bottom: 1px solid #ccc; }
 
   td:first-child {
-    text-align: left;
-    border-right: 1px solid #555;
-    padding-right: 10px;
-  }
-  body.light td:first-child { border-right: 1px solid #ccc; }
-
-  td:last-child, th:last-child {
-    width: 10%;
-    text-align: left;
-    padding-left: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    border-right: none;
   }
 
-  tr:nth-child(even) { background: #1c1c1c; }
-  body.light tr:nth-child(even) { background: #f0f0f0; }
-  tr:hover { background: #007bff33; }
+  td:last-child {
+    width: auto;
+    padding-left: 0;
+  }
 
   a {
-    color: inherit;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 4px 8px;
-    border-radius: 6px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.25s ease;
-    display: inline-block;
+    display: block;
+    padding: 10px;
   }
-  a::before {
-    content: "";
-    position: absolute;
-    left: -100%;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,123,255,0.15);
-    transition: left 0.3s ease;
-    z-index: -1;
-    border-radius: 6px;
-  }
-  a:hover::before { left: 0; }
-  a:hover { color: #0a84ff; transform: scale(1.05); box-shadow: 0 0 8px rgba(0,123,255,0.5); }
-  a:active { transform: scale(0.95); background: rgba(0,123,255,0.25); color: #0056b3; }
-  body.dark a:hover { color: #4da6ff; box-shadow: 0 0 8px rgba(77,166,255,0.6); }
-  body.dark a:active { background: rgba(77,166,255,0.3); color: #b3d9ff; }
+}
 
-  @media(max-width:500px){
-    table, thead, tbody, th, td, tr { display: block; }
-    tr { margin-bottom: 10px; border-bottom: none; }
-    td { text-align: left; padding: 8px 0; border: none; }
-    td:first-child { border-right: none; }
-    td:last-child { width:auto; padding-left:0; }
-  }
+.footer {
+  text-align: center;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+  font-size: 0.9em;
+  transition: border 0.3s;
+}
 
-  .footer {
-    text-align: center;
-    margin-top: 15px;
-    padding-top: 10px;
-    border-top: 1px solid #555;
-    font-size: 0.9em;
-  }
-  body.light .footer { border-top:1px solid #ccc; }
+body.dark .footer {
+  border-top: 1px solid #555;
+}
 
-  .asc::after { content:" ▲"; font-size:0.8em; }
-  .desc::after { content:" ▼"; font-size:0.8em; }
+.asc::after {
+  content: " ▲";
+  font-size: 0.8em;
+}
+
+.desc::after {
+  content: " ▼";
+  font-size: 0.8em;
+}
+
+tfoot td {
+  border-top: 2px solid #ccc;
+}
+
+tfoot tr:hover {
+  background: inherit;
+}
+
+table tfoot tr:hover {
+  background: inherit !important;
+}
+
+body.dark tfoot td {
+  border-top: 2px solid #555;
+}
 </style>
 </head>
 <body class="dark">
@@ -156,59 +287,69 @@
   <h2>My ETS2 & ATS Mods</h2>
 
   <div class="controls">
-    <input type="text" id="searchBox" placeholder="Search mods...">
-    <button onclick="document.body.classList.toggle('light');document.body.classList.toggle('dark');">Toggle Theme</button>
+    <input type="text" id="searchBox" placeholder="Search mods..." aria-label="Search mods">
+    <button id="themeToggle">Toggle Theme</button>
   </div>
 
   <div class="tabs">
-    <div class="tab active" onclick="showTab('steam', this)">
+    <div class="tab active" data-tab="steam">
       <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam"> Steam Workshop
     </div>
-    <div class="tab" onclick="showTab('local', this)">
-      📁 Local Mods
-    </div>
+    <div class="tab" data-tab="local">📁 Local Mods</div>
   </div>
 
   <table id="steamTable">
     <thead>
       <tr>
-        <th onclick="sortTable('name', this, 'steam')">File Name</th>
-        <th onclick="sortTable('size', this, 'steam')">Size</th>
+        <th onclick="sortTable('name','steamTable')">File Name</th>
+        <th onclick="sortTable('size','steamTable')">Size</th>
       </tr>
     </thead>
     <tbody>
       <tr><td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2091516269" target="_blank">MB AeroDynamic Trailer by AM</a></td><td>44.741 MB</td></tr>
       <tr><td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2268316050" target="_blank">Freight Market Addon - MB AeroDynamic Trailer</a></td><td>18.917 MB</td></tr>
     </tbody>
+    <tfoot>
+      <tr>
+        <td style="text-align:right;">Total:</td>
+        <td id="steamTotal">0 MB</td>
+      </tr>
+    </tfoot>
   </table>
 
   <table id="localTable" style="display:none">
     <thead>
       <tr>
-        <th onclick="sortTable('name', this, 'local')">File Name</th>
-        <th onclick="sortTable('size', this, 'local')">Size</th>
+        <th onclick="sortTable('name','localTable')">File Name</th>
+        <th onclick="sortTable('size','localTable')">Size</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td><a href="https://sharemods.com/44vygxbrs06t/ATSHeavyCargo_IN_ETS2.rar.html" target="_blank">ATSHeavyCargo_IN_ETS2.rar</a></td><td>32.7 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/o17ke2lt93uo/ATS_HCP_ETS2_v1.3.rar.html" target="_blank">ATS_HCP_ETS2_v1.3.rar</a></td><td>19.7 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/44vygxbrs06t/ATSHeavyCargo_IN_ETS2.rar.html" target="_blank">ATSHeavyCargo IN ETS2.rar</a></td><td>32.7 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/o17ke2lt93uo/ATS_HCP_ETS2_v1.3.rar.html" target="_blank">ATS HCP ETS2 v1.3.rar</a></td><td>19.7 MB</td></tr>
       <tr><td><a href="https://sharemods.com/52ieramcfrj7/CementMixerAc.rar.html" target="_blank">CementMixerAc.rar</a></td><td>19 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/wrbv1n8kx8h9/DAF_CF_Geranco_v1.1.rar.html" target="_blank">DAF_CF_Geranco_v1.1.rar</a></td><td>34.4 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/wrbv1n8kx8h9/DAF_CF_Geranco_v1.1.rar.html" target="_blank">DAF CF Geranco v1.1.rar</a></td><td>34.4 MB</td></tr>
       <tr><td><a href="https://sharemods.com/i6hisjjb0ymu/HeavyCargoATSinETS2v1.2.rar.html" target="_blank">HeavyCargoATSinETS2v1.2.rar</a></td><td>19.3 MB</td></tr>
       <tr><td><a href="https://sharemods.com/3jax3lfcksbw/IranianChadorTrailer.rar.html" target="_blank">IranianChadorTrailer.rar</a></td><td>13.2 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/3tel0kgg4bhc/Krone_OwnTrailer_LP_Lighting.rar.html" target="_blank">Krone_OwnTrailer_LP_Lighting.rar</a></td><td>424 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/km7wn28ocup9/Krone_Side_Markers_with_Blinker.rar.html" target="_blank">Krone_Side_Markers_with_Blinker.rar</a></td><td>157 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/bhw20ezy251d/Maz_Semi-Trailer_Ownable_v1.1.zip.html" target="_blank">Maz_Semi-Trailer_Ownable_v1.1.zip</a></td><td>9.3 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/9fx8u2aixswb/MA_Scania_NG_Middle_Exhaust.rar.html" target="_blank">MA_Scania_NG_Middle_Exhaust.rar</a></td><td>2.5 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/ka8kv7y26nz5/MA_Small_Blinker_Light.scs.html" target="_blank">MA_Small_Blinker_Light.scs</a></td><td>936 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/baa0k38pcorl/OwnTrailer_LP_Lighting.rar.html" target="_blank">OwnTrailer_LP_Lighting.rar</a></td><td>410 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/e8ahkul8a1jg/Scania_1-Series.rar.html" target="_blank">Scania_1-Series.rar</a></td><td>107.8 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/wefi4lx3xn1g/_1.34__Maz_Semi-Trailer_Ownable.zip.html" target="_blank">_1.34__Maz_Semi-Trailer_Ownable.zip</a></td><td>9.4 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/gxcrpyk0af0z/_HeavyCargo_ATSinETS2v1.1.rar.html" target="_blank">_HeavyCargo_ATSinETS2v1.1.rar</a></td><td>28.1 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/207pw5qd6ilt/_InAllCo_ATSHeavy_In_ETS2.rar.html" target="_blank">_InAllCo_ATSHeavy_In_ETS2.rar</a></td><td>54 KB</td></tr>
-      <tr><td><a href="https://sharemods.com/8w3iodt0no0j/_MA_ETS2_HCP_ATS.rar.html" target="_blank">_MA_ETS2_HCP_ATS.rar</a></td><td>17.9 MB</td></tr>
-      <tr><td><a href="https://sharemods.com/r0wowzu80q5d/_MA_ExhaustWithParticle_1.1.scs.html" target="_blank">_MA_ExhaustWithParticle_1.1.scs</a></td><td>358 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/3tel0kgg4bhc/Krone_OwnTrailer_LP_Lighting.rar.html" target="_blank">Krone OwnTrailer LP Lighting.rar</a></td><td>424 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/km7wn28ocup9/Krone_Side_Markers_with_Blinker.rar.html" target="_blank">Krone Side Markers with Blinker.rar</a></td><td>157 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/bhw20ezy251d/Maz_Semi-Trailer_Ownable_v1.1.zip.html" target="_blank">Maz Semi-Trailer Ownable v1.1.zip</a></td><td>9.3 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/9fx8u2aixswb/MA_Scania_NG_Middle_Exhaust.rar.html" target="_blank">MA Scania NG Middle Exhaust.rar</a></td><td>2.5 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/ka8kv7y26nz5/MA_Small_Blinker_Light.scs.html" target="_blank">MA Small Blinker Light.scs</a></td><td>936 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/baa0k38pcorl/OwnTrailer_LP_Lighting.rar.html" target="_blank">OwnTrailer LP Lighting.rar</a></td><td>410 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/e8ahkul8a1jg/Scania_1-Series.rar.html" target="_blank">Scania 1-Series.rar</a></td><td>107.8 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/wefi4lx3xn1g/_1.34__Maz_Semi-Trailer_Ownable.zip.html" target="_blank">1.34 Maz_Semi-Trailer_Ownable.zip</a></td><td>9.4 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/gxcrpyk0af0z/_HeavyCargo_ATSinETS2v1.1.rar.html" target="_blank">HeavyCargo ATSinETS2v1.1.rar</a></td><td>28.1 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/207pw5qd6ilt/_InAllCo_ATSHeavy_In_ETS2.rar.html" target="_blank">InAllCo ATSHeavy In ETS2.rar</a></td><td>54 KB</td></tr>
+      <tr><td><a href="https://sharemods.com/8w3iodt0no0j/_MA_ETS2_HCP_ATS.rar.html" target="_blank">MA ETS2 HCP ATS.rar</a></td><td>17.9 MB</td></tr>
+      <tr><td><a href="https://sharemods.com/r0wowzu80q5d/_MA_ExhaustWithParticle_1.1.scs.html" target="_blank">MA ExhaustWithParticle 1.1.scs</a></td><td>358 KB</td></tr>
     </tbody>
+    <tfoot>
+      <tr>
+        <td style="text-align:right;">Total:</td>
+        <td id="localTotal">0 MB</td>
+      </tr>
+    </tfoot>
   </table>
 
   <div class="footer">
@@ -217,48 +358,115 @@
 </div>
 
 <script>
-function showTab(tab, el){
-  document.getElementById('steamTable').style.display = (tab==='steam')?'table':'none';
-  document.getElementById('localTable').style.display = (tab==='local')?'table':'none';
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-}
+document.addEventListener('DOMContentLoaded', () => {
 
-const searchBox = document.getElementById("searchBox");
-searchBox.addEventListener("keyup", () => {
-  const term = searchBox.value.toLowerCase();
-  ['steamTable','localTable'].forEach(tid=>{
-    const table = document.getElementById(tid).getElementsByTagName("tbody")[0];
-    Array.from(table.rows).forEach(r=>{
-      r.style.display = r.cells[0].innerText.toLowerCase().includes(term)?'':'none';
+  const bodyEl = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+
+  if(localStorage.getItem('theme') === 'dark'){
+    bodyEl.classList.add('dark');
+  } else {
+    bodyEl.classList.remove('dark');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    bodyEl.classList.toggle('dark');
+    localStorage.setItem('theme', bodyEl.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  const tabs = document.querySelectorAll('.tab');
+  const searchBox = document.getElementById('searchBox');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const target = tab.dataset.tab;
+      document.getElementById('steamTable').style.display = target === 'steam' ? 'table' : 'none';
+      document.getElementById('localTable').style.display = target === 'local' ? 'table' : 'none';
+
+      searchBox.dispatchEvent(new Event('input'));
     });
   });
+
+  // Search filter + update totals
+  searchBox.addEventListener('input', () => {
+    const term = searchBox.value.toLowerCase();
+    const activeTableId = document.querySelector('.tab.active').dataset.tab === 'steam' ? 'steamTable' : 'localTable';
+    const tableBody = document.getElementById(activeTableId).tBodies[0];
+
+    Array.from(tableBody.rows).forEach(row => {
+      row.style.display = row.cells[0].innerText.toLowerCase().includes(term) ? '' : 'none';
+    });
+
+    updateTotals();
+  });
+
+  updateTotals();
 });
 
-function parseSize(sizeStr){
-  const u={KB:1,MB:1024,GB:1024*1024};
-  const m=sizeStr.match(/([\d.]+)\s*(KB|MB|GB)/i);
-  if(!m)return 0;
-  return parseFloat(m[1])*u[m[2].toUpperCase()];
+const sortOrder = {
+  steamTable: { name: 'asc', size: 'asc' },
+  localTable: { name: 'asc', size: 'asc' }
+};
+
+function parseSize(sizeStr) {
+  const units = { KB: 1, MB: 1024, GB: 1024*1024 };
+  const match = sizeStr.match(/([\d.]+)\s*(KB|MB|GB)/i);
+  if(!match) return 0;
+  return parseFloat(match[1]) * units[match[2].toUpperCase()];
 }
 
-let sortOrder = {steam:{name:'asc',size:'asc'}, local:{name:'asc',size:'asc'}};
-
-function sortTable(type, th, tableId){
-  const table = document.getElementById(tableId).getElementsByTagName("tbody")[0];
+function sortTable(type, tableId) {
+  const table = document.getElementById(tableId).tBodies[0];
   const rows = Array.from(table.rows);
-  const order = sortOrder[tableId][type]==='asc'?1:-1;
-  rows.sort((a,b)=>{
-    if(type==='name') return a.cells[0].innerText.localeCompare(b.cells[0].innerText)*order;
-    if(type==='size') return (parseSize(a.cells[1].innerText)-parseSize(b.cells[1].innerText))*order;
+  const order = sortOrder[tableId][type] === 'asc' ? 1 : -1;
+
+  rows.sort((a,b) => {
+    if(type === 'name') return a.cells[0].innerText.localeCompare(b.cells[0].innerText) * order;
+    if(type === 'size') return (parseSize(a.cells[1].innerText) - parseSize(b.cells[1].innerText)) * order;
   });
-  rows.forEach(r=>table.appendChild(r));
 
-  document.querySelectorAll("#"+tableId+" th").forEach(x=>x.classList.remove("asc","desc"));
-  th.classList.add(sortOrder[tableId][type]==='asc'?'asc':'desc');
+  rows.forEach(row => table.appendChild(row));
 
-  sortOrder[tableId][type] = sortOrder[tableId][type]==='asc'?'desc':'asc';
+  document.querySelectorAll(`#${tableId} th`).forEach(th => th.classList.remove('asc','desc'));
+  const th = document.querySelector(`#${tableId} th[onclick*="${type}"]`);
+  th.classList.add(sortOrder[tableId][type] === 'asc' ? 'asc':'desc');
+
+  sortOrder[tableId][type] = sortOrder[tableId][type] === 'asc' ? 'desc':'asc';
 }
+
+function formatSize(valueInKB) {
+  if(valueInKB >= 1024*1024) { // GB
+    const gb = valueInKB / (1024*1024);
+    return (Math.round(gb*100)/100 % 1 === 0 ? Math.round(gb) : (Math.round(gb*100)/100).toFixed(2)) + ' GB';
+  } else if(valueInKB >= 1024) { // MB
+    const mb = valueInKB / 1024;
+    const roundedMB = Math.round(mb*100)/100;
+    return (roundedMB % 1 === 0 ? roundedMB : roundedMB.toFixed(2)) + ' MB';
+  } else { // KB
+    const roundedKB = Math.round(valueInKB*100)/100;
+    return (roundedKB % 1 === 0 ? roundedKB : roundedKB.toFixed(2)) + ' KB';
+  }
+}
+
+function updateTotals() {
+  ['steamTable', 'localTable'].forEach(tableId => {
+    const tableBody = document.getElementById(tableId).tBodies[0];
+    let totalKB = 0;
+
+    Array.from(tableBody.rows).forEach(row => {
+      if(row.style.display !== 'none') {
+        totalKB += parseSize(row.cells[1].innerText);
+      }
+    });
+
+    const totalEl = document.getElementById(tableId === 'steamTable' ? 'steamTotal' : 'localTotal');
+    totalEl.innerText = formatSize(totalKB);
+  });
+}
+
 </script>
 
 </body>
