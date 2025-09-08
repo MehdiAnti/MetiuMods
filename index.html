@@ -1,7 +1,13 @@
+<!-- Created By Metiu -->
+<!-- Assisted by ChatGPT -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="My ETS2 & ATS Mods, Steam workshop and local mods.">
+<meta name="author" content="Metiu">
+<meta name="robots" content="index, follow">
 <title>My ETS2 & ATS Mods</title>
 <style>
 body {
@@ -279,11 +285,46 @@ table tfoot tr:hover {
 body.dark tfoot td {
   border-top: 2px solid #555;
 }
+
+#loader{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  flex-direction:column;
+}
+
+.title{
+  font-size:56px;
+  font-weight:800;
+  letter-spacing:.04em;
+  display:flex;
+  gap:6px;
+  position:relative;
+}
+
+.title span{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(24px) rotateX(12deg);
+  background:linear-gradient(270deg,#ff3c3c,#3cff6a,#3c82ff,#ff3cff);
+  background-size:600% 600%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 0px rgba(255,255,255,0);
+}
 </style>
 </head>
-<body class="dark">
+<body>
 
-<div class="card">
+<div id="loader">
+  <div class="title" id="title"></div>
+</div>
+
+<div class="card" style="display:none;">
   <h2>My ETS2 & ATS Mods</h2>
 
   <div class="controls">
@@ -357,9 +398,64 @@ body.dark tfoot td {
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+const theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+document.body.classList.toggle('dark', theme==='dark');
+const loaderBg = theme==='dark'?'#071029':'#f5f5f5';
+const textColor = theme==='dark'?'#fff':'#111';
+const loaderEl = document.getElementById('title');
+document.getElementById('loader').style.background = loaderBg;
+
+const loaderText = "Metiu";
+loaderEl.style.color = textColor;
+loaderText.split('').forEach(ch=>{
+  const span = document.createElement('span');
+  span.textContent = ch;
+  loaderEl.appendChild(span);
+});
+
+const chars = loaderEl.querySelectorAll('span');
+
+gsap.to(chars,{
+  opacity:1,
+  y:0,
+  rotateX:0,
+  duration:1,
+  stagger:0.18,
+  ease:'back.out(1.5)',
+  onComplete:()=>{
+    gsap.to(chars,{
+      textShadow:'0 0 20px white',
+      duration:0.25,
+      yoyo:true,
+      repeat:3,
+      ease:'sine.inOut',
+      onComplete:showMainPage
+    });
+  }
+});
+
+chars.forEach((char,i)=>{
+  gsap.to(char,{
+    backgroundPosition:'600% 0%',
+    duration:18+i*1.5,
+    ease:'linear',
+    repeat:-1
+  });
+});
+
+function showMainPage(){
+  gsap.to(chars,{y:-24,scale:1.05,duration:0.35,ease:'power1.out'});
+  gsap.to('#loader',{opacity:0,scale:0.95,duration:0.65,delay:0.35,onComplete:()=>{
+    document.getElementById('loader').remove();
+    document.querySelector('.card').style.display='block';
+  }});
+}
+</script>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-
   const bodyEl = document.body;
   const themeToggle = document.getElementById('themeToggle');
 
@@ -390,7 +486,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Search filter + update totals
   searchBox.addEventListener('input', () => {
     const term = searchBox.value.toLowerCase();
     const activeTableId = document.querySelector('.tab.active').dataset.tab === 'steam' ? 'steamTable' : 'localTable';
@@ -466,8 +561,6 @@ function updateTotals() {
     totalEl.innerText = formatSize(totalKB);
   });
 }
-
 </script>
-
 </body>
 </html>
